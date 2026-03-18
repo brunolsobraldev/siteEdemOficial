@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════════════
+   ÉDEM EVENTOS — casamento.css
+   Estilos exclusivos da página de Casamentos:
+   Grid de serviços, galeria, etapas do processo e CTA.
+   ═══════════════════════════════════════════════════════ */
+
+/* ── GRID DE SERVIÇOS INCLUSOS ── */
+.servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+.serv-item {
+  padding: 36px 28px; border: 1px solid var(--border);
+  background: var(--card); transition: all .35s;
+  position: relative; overflow: hidden;
+}
+.serv-item:hover { border-color: var(--dourado); transform: translateY(-4px); }
+.serv-item::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(to right, transparent, var(--dourado), transparent);
+  transition: width .45s;
+}
+.serv-item:hover::after { width: 100%; }
+.serv-item-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+.serv-item h3   { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; font-style: italic; color: var(--verde); margin-bottom: 10px; }
+[data-theme="dark"] .serv-item h3 { color: var(--dourado2); }
+.serv-item p    { font-size: 13px; line-height: 1.8; color: var(--txt2); }
+
+/* ── GALERIA DE CASAMENTOS ── */
+.galeria-cas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 56px; }
+.galeria-cas-item { position: relative; overflow: hidden; aspect-ratio: 4/3; }
+.galeria-cas-item.tall { aspect-ratio: 3/4; grid-row: span 2; }
+.galeria-cas-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.16,1,.3,1); }
+.galeria-cas-item:hover img { transform: scale(1.07); }
+.galeria-cas-item .gal-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,25,18,.85), transparent 55%);
+  opacity: 0; transition: opacity .4s;
+  display: flex; align-items: flex-end; padding: 20px;
+}
+.galeria-cas-item:hover .gal-overlay { opacity: 1; }
+.galeria-cas-item .gal-txt { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: #fff; }
+
+/* ── ETAPAS DO PROCESSO ── */
+.etapas {
+  counter-reset: etapa;
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px;
+}
+.etapa {
+  display: flex; gap: 20px; align-items: flex-start; padding: 28px;
+  border: 1px solid var(--border); background: var(--card);
+  transition: border-color .3s, transform .35s;
+}
+.etapa:hover { border-color: var(--dourado); transform: translateY(-3px); }
+.etapa-num {
+  font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300;
+  color: rgba(201,162,64,.15); line-height: 1; flex-shrink: 0;
+  counter-increment: etapa; width: 48px; text-align: center;
+}
+/* Exibe número com zero à esquerda via CSS counter */
+.etapa-num::after { content: counter(etapa, decimal-leading-zero); }
+.etapa-txt h4 { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--dourado); margin-bottom: 8px; }
+.etapa-txt p  { font-size: 13px; line-height: 1.8; color: var(--txt2); }
+
+/* ── FAQ EXCLUSIVO DE CASAMENTOS ── */
+.faq-cas { max-width: 800px; margin: 56px auto 0; }
+
+/* ── CTA FINAL ── */
+.cta-cas { background: var(--verde); padding: 80px 6%; text-align: center; }
+.cta-cas h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 300; font-style: italic; color: #fdfaf5; margin-bottom: 16px; }
+.cta-cas p  { font-size: 15px; color: rgba(253,250,245,.55); max-width: 520px; margin: 0 auto 36px; line-height: 1.8; }
+.cta-btns   { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 768px) {
+  .servicos-grid { grid-template-columns: 1fr; }
+  .galeria-cas   { grid-template-columns: 1fr 1fr; }
+  .etapas        { grid-template-columns: 1fr; }
+  .galeria-cas-item.tall { aspect-ratio: 4/3; grid-row: span 1; }
+}

@@ -1,0 +1,82 @@
+/* ═══════════════════════════════════════════════════════
+   ÉDEM EVENTOS — corporativo.css
+   Estilos exclusivos da página Corporativo:
+   Tipos de evento, números destaque, processo,
+   logos de clientes, formulário de proposta e CTA.
+   ═══════════════════════════════════════════════════════ */
+
+/* ── TIPOS DE EVENTO CORPORATIVO ── */
+.tipos-corp { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 56px; }
+.tipo-corp  {
+  display: flex; gap: 20px; padding: 32px 28px;
+  border: 1px solid var(--border); background: var(--card);
+  transition: all .4s; position: relative; overflow: hidden;
+}
+/* Linha lateral animada no hover */
+.tipo-corp::before {
+  content: ''; position: absolute; left: 0; top: 0;
+  height: 100%; width: 2px; background: var(--dourado);
+  transform: scaleY(0); transition: transform .4s; transform-origin: top;
+}
+.tipo-corp:hover::before { transform: scaleY(1); }
+.tipo-corp:hover { border-color: var(--dourado); transform: translateX(4px); }
+.tipo-corp-icon {
+  font-size: 32px; flex-shrink: 0; width: 52px; height: 52px;
+  background: var(--bege2); display: flex; align-items: center; justify-content: center;
+  transition: background .3s;
+}
+.tipo-corp:hover .tipo-corp-icon { background: var(--dourado); }
+.tipo-corp-txt h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; font-style: italic; color: var(--verde); margin-bottom: 8px; }
+[data-theme="dark"] .tipo-corp-txt h3 { color: var(--dourado2); }
+.tipo-corp-txt p  { font-size: 13px; line-height: 1.8; color: var(--txt2); }
+
+/* ── NÚMEROS EM DESTAQUE ── */
+.nums-corp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(201,162,64,.2); margin-top: 56px; }
+.num-corp  { background: var(--verde); padding: 36px 24px; text-align: center; }
+.num-corp-val   { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; color: var(--dourado2); line-height: 1; display: block; }
+.num-corp-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(253,250,245,.45); margin-top: 8px; display: block; }
+
+/* ── PROCESSO (linha do tempo vertical) ── */
+.processo-corp {
+  display: flex; flex-direction: column; gap: 0;
+  margin-top: 56px; max-width: 720px; margin-left: auto; margin-right: auto;
+}
+.proc-item { display: flex; gap: 24px; position: relative; padding-bottom: 36px; }
+.proc-item:last-child { padding-bottom: 0; }
+/* Linha conectora entre etapas */
+.proc-item:not(:last-child)::after {
+  content: ''; position: absolute; left: 20px; top: 44px;
+  width: 1px; height: calc(100% - 44px);
+  background: linear-gradient(to bottom, var(--dourado), transparent);
+}
+.proc-dot { width: 40px; height: 40px; border: 2px solid var(--dourado); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: 'Cinzel', serif; font-size: 12px; color: var(--dourado); background: var(--bg); }
+.proc-txt h4 { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--dourado); margin-bottom: 8px; margin-top: 8px; }
+.proc-txt p  { font-size: 13px; line-height: 1.8; color: var(--txt2); }
+
+/* ── LOGOS DE CLIENTES ── */
+.clientes-logos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+.logo-box { border: 1px solid var(--border); padding: 24px 20px; text-align: center; background: var(--card); transition: border-color .3s; }
+.logo-box:hover { border-color: var(--dourado); }
+.logo-box p { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--txt2); }
+
+/* ── FORMULÁRIO DE PROPOSTA ── */
+.prop-form {
+  background: var(--card); border: 1px solid var(--border); padding: 40px;
+  margin-top: 56px; max-width: 780px; margin-left: auto; margin-right: auto;
+}
+.prop-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; font-style: italic; color: var(--verde); margin-bottom: 8px; }
+[data-theme="dark"] .prop-form h3 { color: var(--dourado2); }
+.prop-form p  { font-size: 13px; color: var(--txt2); margin-bottom: 28px; line-height: 1.7; }
+
+/* ── CTA FINAL ── */
+.cta-corp { background: var(--verde); padding: 80px 6%; text-align: center; }
+.cta-corp h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 300; font-style: italic; color: #fdfaf5; margin-bottom: 16px; }
+.cta-corp p  { font-size: 15px; color: rgba(253,250,245,.55); max-width: 520px; margin: 0 auto 36px; line-height: 1.8; }
+.cta-btns    { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 768px) {
+  .tipos-corp    { grid-template-columns: 1fr; }
+  .nums-corp     { grid-template-columns: 1fr 1fr; }
+  .clientes-logos { grid-template-columns: 1fr 1fr; }
+}
